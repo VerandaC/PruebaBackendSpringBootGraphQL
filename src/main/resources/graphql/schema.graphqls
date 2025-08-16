@@ -1,0 +1,80 @@
+type Query {
+    #Rol
+    roles: [Rol!]!
+
+    # Users
+    usuarios: [Usuario!]!
+
+    #Etiqueta
+    etiquetasPorUsuario(usuarioId: ID!): [Etiqueta!]!
+
+    #Notas
+    notasPorUsuario(usuarioId: ID!, archivada: Boolean, tituloContiene: String): [Nota!]!
+
+   #Nota Version
+   historialNota(notaId: ID!): [NotaVersion!]!
+
+   #FiltroEstado
+   ultimoFiltro(usuarioId: ID!): FiltroEstado
+}
+
+type Mutation {
+    #Rol
+    crearRol(nombre: String!): Rol!
+
+    # Users
+    crearUsuario(nombre: String!, email: String!, passwordHash: String!, rolNombre: String!): Usuario!
+
+    #Etiqueta
+    crearEtiqueta(usuarioId: ID!, nombre: String!): Etiqueta!
+
+    #Notas
+    crearNota(usuarioId: ID!, titulo: String!, contenido: String, etiquetaIds: [ID!]): Nota!
+    archivarNota(notaId: ID!, archivada: Boolean!): Nota!
+
+   #Nota Version
+
+   #FiltroEstado
+    guardarFiltro(usuarioId: ID!, filtroJson: String!): FiltroEstado!
+}
+
+# Entities
+
+type Rol { id: ID!, nombre: String! }
+
+type Usuario {
+  id: ID!
+  nombre: String!
+  email: String!
+  passwordHash: String!
+  rol: Rol!
+  fechaCreacion: String!
+}
+
+type Etiqueta { id: ID!, nombre: String!, usuario: Usuario! }
+
+type Nota {
+  id: ID!
+  titulo: String!
+  contenido: String
+  archivada: Boolean!
+  usuario: Usuario!
+  fechaCreacion: String!
+  fechaModificacion: String
+}
+
+type NotaVersion {
+  id: ID!
+  nota: Nota!
+  titulo: String!
+  contenido: String
+  fechaVersion: String!
+}
+
+type FiltroEstado {
+  id: ID!
+  usuario: Usuario!
+  filtroJson: String!
+  fechaGuardado: String!
+}
+
